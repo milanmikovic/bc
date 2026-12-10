@@ -1,0 +1,32 @@
+.plutajuce { display: none; }
+
+@media (max-width: 760px) {
+  .plutajuce {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: var(--r-dugme);
+    background: var(--zlato);
+    color: var(--bela);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 10px 28px rgba(70, 65, 61, 0.28);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .plutajuce:hover { color: var(--bela); background: var(--zlato-hover); }
+  .plutajuce--vidljivo { opacity: 1; transform: none; pointer-events: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plutajuce { transform: none; }
+}

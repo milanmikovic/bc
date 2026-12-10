@@ -1,0 +1,63 @@
+.kontakt { padding-block: var(--sekcija); }
+
+.kontakt__naslov { margin-bottom: 14px; text-align: center; }
+
+.kontakt__adresa { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 44px; color: var(--sporedno); }
+.kontakt__adresa svg { flex: none; color: var(--zlato); }
+.kontakt__adresa a { color: var(--tamna); text-decoration: none; }
+.kontakt__adresa a:hover { color: var(--zlato); text-decoration: underline; text-underline-offset: 4px; }
+
+.kontakt__kartice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.kontakt__kartica {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 36px;
+  border-radius: var(--r-kartica);
+  background: var(--bela);
+}
+.kontakt__kartica h3 { font-size: 30px; }
+
+.kontakt__telefon {
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.kontakt__telefon:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.kontakt__kanali { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+.kontakt__kanal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--oznaka-tamno);
+  border-radius: var(--r-dugme);
+  color: var(--tamna);
+  font-size: 15px;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+.kontakt__kanal:hover { border-color: var(--zlato); color: var(--zlato); }
+
+@media (max-width: 760px) {
+  .kontakt__naslov { margin-bottom: 10px; text-align: left; }
+  .kontakt__adresa { justify-content: flex-start; margin-bottom: 24px; }
+  .kontakt__kartice { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .kontakt__kartica { padding: 24px; }
+  .kontakt__kartica h3 { font-size: 24px; }
+  .kontakt__telefon { font-size: 18px; }
+  .kontakt__kanali { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 8px; }
+  .kontakt__kanal { padding: 0 4px; font-size: 14px; }
+}

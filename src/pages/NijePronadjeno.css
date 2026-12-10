@@ -1,0 +1,57 @@
+.nije-pronadjeno { padding-block: 72px var(--sekcija); }
+
+.nije-pronadjeno__okvir { max-width: 880px; text-align: center; }
+
+.nije-pronadjeno__broj {
+  margin-bottom: 8px;
+  font-family: var(--font-naslov);
+  font-size: clamp(110px, 16vw, 200px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--zlato-svetlo);
+  font-variant-numeric: lining-nums;
+}
+
+.nije-pronadjeno h1 { font-size: var(--h2); font-weight: 500; line-height: 1.1; }
+
+.nije-pronadjeno__opis { max-width: 520px; margin: 20px auto 36px; color: var(--tekst); }
+
+.nije-pronadjeno__dugmad { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+.nije-pronadjeno__predlozi { margin-top: 72px; text-align: left; }
+.nije-pronadjeno__predlozi .nadnaslov { margin-bottom: 16px; text-align: center; }
+.nije-pronadjeno__predlozi ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; }
+
+.nije-pronadjeno__predlozi a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 24px 56px 24px 24px;
+  border-radius: var(--r-kartica);
+  background: var(--bela);
+  color: var(--tamna);
+  text-decoration: none;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.nije-pronadjeno__predlozi a:hover { box-shadow: var(--senka); transform: translateY(-2px); color: var(--tamna); }
+.nije-pronadjeno__predlozi svg { position: absolute; right: 22px; top: 50%; translate: 0 -50%; color: var(--zlato); }
+
+.nije-pronadjeno__predlog-naslov { font-family: var(--font-naslov); font-size: 19px; line-height: 1.25; }
+.nije-pronadjeno__predlog-opis { font-size: 14px; color: var(--sporedno); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nije-pronadjeno__predlozi a:hover { transform: none; }
+}
+
+@media (max-width: 760px) {
+  .nije-pronadjeno { padding-top: 48px; }
+  .nije-pronadjeno__opis { margin: 16px auto 28px; }
+  .nije-pronadjeno__dugmad { flex-direction: column; gap: 10px; }
+  .nije-pronadjeno__dugmad .dugme { width: 100%; }
+  .nije-pronadjeno__predlozi { margin-top: 48px; }
+  .nije-pronadjeno__predlozi ul { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .nije-pronadjeno__predlozi a { padding: 18px 52px 18px 20px; }
+}

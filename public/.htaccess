@@ -1,0 +1,60 @@
+# BC Akademija – podešavanja servera (Apache na cPanel hostingu)
+
+# Stari WordPress je koristio LiteSpeed keš: ovaj sajt je statičan i ne treba mu,
+# a zapamćene stare stranice ne smeju da se prikazuju posetiocima
+<IfModule LiteSpeed>
+  CacheLookup off
+</IfModule>
+
+# Bez listanja sadržaja foldera, a nepostojeće adrese prikazuju našu stranicu 404
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Uvek https i uvek bez www (jedna adresa sajta za Google)
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://bcakademija.com%{REQUEST_URI} [L,R=301]
+
+  # Stare WordPress adrese -> nove stranice (301 = trajno, Google prenosi poziciju)
+  RewriteRule ^placanje-1-na-1-kursa/?$ /bazni-kurs-manikira/ [L,R=301]
+  RewriteRule ^majstorski-paket/?$ /majstorstvo-paket/ [L,R=301]
+  # Stara prodavnica (online kurs je bio WooCommerce proizvod) -> sekcija Edukacije na početnoj
+  RewriteRule ^(shop|product)(/.*)?$ /#edukacije [L,R=301,NE]
+</IfModule>
+
+# Tipovi fajlova koje stariji serveri možda ne poznaju
+AddType image/avif .avif
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+
+# Kompresija teksta (HTML, CSS, JS, SVG...)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+# Keširanje: HTML se uvek proverava, slike i snimak mesec dana,
+# a fajlovi iz /assets/ godinu dana (imaju oznaku verzije u imenu, pa se nova verzija uvek učita)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 0 seconds"
+  ExpiresByType text/xml "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Sajt ne sme da se prikazuje unutar tuđih stranica (zaštita od lažnih dugmadi preko sajta)
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'"
+  # Sajtu ne trebaju kamera, mikrofon ni lokacija
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

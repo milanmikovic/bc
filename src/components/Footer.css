@@ -1,0 +1,20 @@
+.podnozje { border-top: 1px solid var(--linija); }
+
+.podnozje__red {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 32px;
+}
+
+.podnozje__logo { display: block; color: var(--zlato); border-radius: 4px; }
+.podnozje__logo .logo { width: 72px; }
+
+.podnozje__tekst { font-size: 14px; color: var(--sporedno); }
+.podnozje__adresa { font-size: 14px; color: var(--sporedno); text-decoration: none; }
+.podnozje__adresa:hover { color: var(--zlato); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .podnozje__red { flex-direction: column; justify-content: center; text-align: center; padding-block: 28px 40px; }
+}

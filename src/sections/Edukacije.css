@@ -1,0 +1,108 @@
+.edukacije { padding-block: var(--sekcija); }
+
+.edukacije__nadnaslov { margin-bottom: 12px; }
+.edukacije__uvod { max-width: 560px; margin-top: 16px; margin-bottom: 56px; color: var(--tekst); }
+
+.edukacije__kartice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.kartica {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 36px;
+  border-radius: var(--r-kartica);
+  background: var(--bela);
+}
+
+.kartica__vrh { min-height: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+
+.kartica__oznaka {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sporedno);
+}
+
+.kartica__bedz {
+  padding: 6px 12px;
+  border-radius: var(--r-dugme);
+  background: var(--zlato);
+  color: var(--bela);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.kartica h3 { font-size: 30px; }
+
+.kartica__cena {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-naslov);
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--tamna);
+}
+
+.kartica__stara-cena {
+  font-family: var(--font-tekst);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--precrtano);
+}
+
+.kartica__napomena { margin-top: -8px; font-size: 14px; color: var(--sporedno); }
+
+.kartica__stavke {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-grow: 1;
+  padding-left: 18px;
+  color: var(--tekst);
+}
+.kartica__stavke li::marker { color: var(--zlato); }
+
+.kartica__garancija {
+  padding-top: 16px;
+  border-top: 1px solid rgba(214, 205, 195, 0.35);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Istaknuta kartica (bazna) na tamnoj pozadini */
+.kartica--istaknuta { background: var(--tamna); color: var(--krem); }
+.kartica--istaknuta h3,
+.kartica--istaknuta .kartica__cena { color: var(--krem); }
+.kartica--istaknuta .kartica__oznaka,
+.kartica--istaknuta .kartica__napomena { color: var(--oznaka-tamno); }
+.kartica--istaknuta .kartica__stara-cena { color: var(--precrtano-tamno); }
+.kartica--istaknuta .kartica__stavke { color: var(--krem); }
+.kartica--istaknuta .kartica__stavke li::marker { color: var(--zlato-svetlo); }
+.kartica--istaknuta .kartica__garancija { color: var(--zlato-svetlo); }
+
+@media (max-width: 1000px) {
+  .edukacije__kartice { grid-template-columns: minmax(0, 1fr); max-width: 600px; }
+  /* Na telefonu i tabletu: bazna prva, online poslednja */
+  .kartica--istaknuta { order: -1; }
+  .kartica--online { order: 1; }
+}
+
+@media (max-width: 760px) {
+  .edukacije__uvod { margin-bottom: 28px; }
+  .edukacije__kartice { gap: 16px; }
+  .kartica { gap: 16px; padding: 28px 24px; }
+  .kartica h3 { font-size: 26px; }
+  .kartica__cena { font-size: 44px; gap: 12px; }
+  .kartica__stavke { font-size: 15px; gap: 4px; }
+}

@@ -1,0 +1,42 @@
+.radovi { padding-block: var(--sekcija); }
+
+.radovi__zaglavlje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.radovi__link { font-weight: 600; text-underline-offset: 4px; }
+
+.radovi__mreza {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.radovi__stavka picture { display: block; }
+.radovi__stavka img,
+.radovi__prazno {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--r-slika);
+  object-fit: cover;
+  background: var(--slika);
+}
+.radovi__stavka:nth-child(odd) .radovi__prazno { background: #efe7dc; }
+
+@media (max-width: 1000px) {
+  .radovi__mreza { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .radovi__stavka:nth-child(n + 7) { display: none; }
+}
+
+@media (max-width: 760px) {
+  .radovi__zaglavlje { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 24px; }
+  .radovi__mreza { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}

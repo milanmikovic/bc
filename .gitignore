@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.ssr/
+.DS_Store
+*.log
+# Originalne fotografije i snimak, čuvaju se lokalno (sajt koristi optimizovane kopije iz public/)
+materijal/

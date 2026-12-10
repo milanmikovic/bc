@@ -1,0 +1,32 @@
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: var(--r-dugme);
+  border: 1px solid transparent;
+  font-family: var(--font-tekst);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.dugme--glavno { background: var(--zlato); color: var(--bela); }
+.dugme--glavno:hover { background: var(--zlato-hover); color: var(--bela); }
+
+.dugme--sporedno { border-color: var(--zlato); color: var(--zlato); background: transparent; }
+.dugme--sporedno:hover { background: var(--zlato); color: var(--bela); }
+
+.dugme--tamno { background: var(--tamna); color: var(--krem); }
+.dugme--tamno:hover { background: #2f2b28; color: var(--krem); }
+
+.dugme--svetlo-na-tamnom { border-color: var(--zlato-svetlo); color: var(--zlato-svetlo); background: transparent; }
+.dugme--svetlo-na-tamnom:hover { background: var(--zlato-svetlo); color: var(--tamna); }
+
+.dugme--malo { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.dugme--puna-sirina { display: flex; width: 100%; }

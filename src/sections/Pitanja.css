@@ -1,0 +1,51 @@
+.pitanja { padding-block: var(--sekcija); background: var(--bela); }
+
+.kontejner.pitanja__okvir { max-width: 880px; }
+.pitanja__naslov { margin-bottom: 40px; text-align: center; }
+
+.pitanja__lista { border-top: 1px solid var(--linija); }
+
+.pitanje { border-bottom: 1px solid var(--linija); }
+
+.pitanje__naslov {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 22px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--tamna);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.15s;
+}
+.pitanje__naslov::-webkit-details-marker { display: none; }
+.pitanje__naslov:hover { color: var(--zlato); }
+
+.pitanje__ikonica { flex: none; color: var(--zlato); }
+.pitanje__uspravna { transform-origin: center; transition: transform 0.25s ease; }
+.pitanje[open] .pitanje__uspravna { transform: rotate(90deg); }
+
+.pitanje__odgovor { max-width: 680px; padding-bottom: 24px; color: var(--tekst); }
+
+/* Blago otvaranje odgovora u browserima koji to podržavaju */
+@supports (interpolate-size: allow-keywords) {
+  .pitanja { interpolate-size: allow-keywords; }
+  .pitanje::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+  }
+  .pitanje[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pitanje::details-content, .pitanje__uspravna { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .pitanja__naslov { margin-bottom: 24px; text-align: left; }
+  .pitanje__naslov { padding-block: 18px; font-size: 17px; }
+  .pitanje__odgovor { padding-bottom: 20px; }
+}

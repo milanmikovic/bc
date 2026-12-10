@@ -1,0 +1,52 @@
+/* Dizajn sistem BC Akademije – sve boje, fontovi i razmaci na jednom mestu.
+   Raspored: jedna kolona sadržaja do 1240px, sekcije se smenjuju krem / bela / tamna. */
+:root {
+  /* Boje */
+  --krem: #f6f0e8;          /* pozadina stranice */
+  --bela: #ffffff;          /* bele sekcije i kartice */
+  --tamna: #46413d;         /* naslovi, tamne kartice, utisci */
+  --tekst: #5c5550;         /* tekst pasusa */
+  --sporedno: #6a635d;      /* oznake, sporedni tekst */
+  --zlato: #8a6d33;         /* akcenat na svetlom */
+  --zlato-hover: #6e5628;
+  --zlato-svetlo: #d6be88;  /* akcenat na tamnom */
+  --na-tamnom: #cfc7bf;     /* tekst na tamnoj pozadini */
+  --oznaka-tamno: #d6cdc3;  /* oznake na tamnom, okviri sporednih dugmića */
+  --linija: #e3d9cc;
+  --slika: #eae1d5;         /* pozadina dok se slika učitava */
+  --precrtano: #7a726b;
+  --precrtano-tamno: #bdb6b0;
+
+  /* Fontovi */
+  --font-naslov: 'Merriweather Variable', 'Merriweather', Georgia, 'Times New Roman', serif;
+  --font-tekst: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Veličine teksta */
+  --h1: clamp(42px, 5.4vw, 70px);
+  --h2: clamp(32px, 4vw, 56px);
+  --h3: clamp(24px, 2.4vw, 32px);
+  --tekst-osnovni: 17px;
+  --tekst-mali: 15px;
+  --nadnaslov: 13px;
+
+  /* Oblici i razmaci */
+  --sirina: 1240px;
+  --gutter: 24px;
+  --sekcija: 112px;
+  --r-kartica: 24px;
+  --r-slika: 16px;
+  --r-portret: 12px;
+  --r-dugme: 999px;
+  --senka: 0 12px 32px rgba(70, 65, 61, 0.12);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --tekst-osnovni: 16px;
+    --gutter: 20px;
+    --sekcija: 64px;
+    --r-kartica: 20px;
+    --r-slika: 12px;
+    --nadnaslov: 12px;
+  }
+}

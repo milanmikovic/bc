@@ -1,0 +1,129 @@
+.zaglavlje { position: relative; z-index: 20; background: var(--krem); }
+
+.zaglavlje__red {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 20px;
+}
+
+.zaglavlje__logo { display: block; color: var(--zlato); border-radius: 4px; }
+.zaglavlje__logo .logo { width: 84px; }
+
+.zaglavlje__meni { display: flex; align-items: center; gap: 32px; }
+
+.zaglavlje__link {
+  color: var(--tamna);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  padding-block: 8px;
+  background: linear-gradient(var(--zlato), var(--zlato)) left bottom / 0 1px no-repeat;
+  transition: background-size 0.2s, color 0.15s;
+}
+.zaglavlje__link:hover { color: var(--zlato); background-size: 100% 1px; }
+
+.zaglavlje__mobilno { display: none; align-items: center; gap: 8px; }
+
+.ikonica-dugme {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--oznaka-tamno);
+  border-radius: var(--r-dugme);
+  background: transparent;
+  color: var(--tamna);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.ikonica-dugme:hover { border-color: var(--zlato); color: var(--zlato); }
+
+/* Meni preko celog ekrana (samo telefon) */
+.mobilni-meni {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--krem);
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+.mobilni-meni--otvoren {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease, visibility 0s;
+}
+
+.mobilni-meni__vrh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--linija);
+}
+.mobilni-meni__vrh .logo { width: 68px; }
+
+.mobilni-meni__stavke {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  padding-block: 32px;
+}
+
+.mobilni-meni__link {
+  padding-block: 12px;
+  color: var(--tamna);
+  font-family: var(--font-naslov);
+  font-size: 36px;
+  line-height: 1.15;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease, color 0.15s;
+}
+.mobilni-meni__link:hover,
+.mobilni-meni__link:focus-visible { color: var(--zlato); }
+.mobilni-meni--otvoren .mobilni-meni__link {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.08s + var(--i) * 0.05s);
+}
+
+.mobilni-meni__dno {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-block: 24px 32px;
+  border-top: 1px solid var(--linija);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.mobilni-meni--otvoren .mobilni-meni__dno { opacity: 1; transition-delay: 0.35s; }
+
+.mobilni-meni__instagram { font-size: 15px; font-weight: 600; text-decoration: none; }
+
+/* Ko je u sistemu isključio animacije: zadržavamo samo blago pojavljivanje, bez pomeranja */
+@media (prefers-reduced-motion: reduce) {
+  .mobilni-meni__link { transform: none; }
+}
+
+@media (max-width: 760px) {
+  .zaglavlje__red { padding-block: 12px; border-bottom: 1px solid var(--linija); }
+  .zaglavlje__logo .logo { width: 68px; }
+  .zaglavlje__meni { display: none; }
+  .zaglavlje__mobilno { display: flex; }
+}
+@media (min-width: 761px) {
+  .mobilni-meni { display: none; }
+}

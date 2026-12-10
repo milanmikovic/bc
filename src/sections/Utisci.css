@@ -1,0 +1,116 @@
+.utisci { padding-block: var(--sekcija); background: var(--tamna); color: var(--na-tamnom); }
+
+.utisci__zaglavlje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: 48px;
+}
+.utisci__zaglavlje > div { flex: 1 1 520px; min-width: 0; }
+
+.utisci .utisci__nadnaslov { margin-bottom: 12px; color: var(--zlato-svetlo); }
+.utisci h2 { margin-bottom: 12px; color: var(--krem); }
+.utisci h2 em { color: var(--zlato-svetlo); }
+.utisci__uvod { max-width: 560px; }
+.utisci__savet { display: none; }
+
+.utisci__link { color: var(--zlato-svetlo); font-weight: 600; text-underline-offset: 4px; }
+.utisci__link:hover { color: var(--bela); }
+
+.utisci__traka {
+  max-width: var(--sirina);
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.utisci__traka:focus-visible { outline-offset: -2px; }
+
+/* Računar: istaknuta kartica levo preko dva reda, ostale četiri u mreži 2×2 */
+.utisci__kolone {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.utisak--istaknut { grid-row: span 2; }
+
+.utisak {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px;
+  border-radius: 20px;
+  background: var(--bela);
+}
+
+.utisak--istaknut { gap: 20px; padding: 44px 40px; }
+.utisak--istaknut .utisak__navodnik { width: 40px; height: 32px; margin-top: auto; } /* sadržaj vertikalno centriran, potpis dole */
+.utisak--istaknut .utisak__izdvojeno { font-size: clamp(30px, 2.6vw, 38px); line-height: 1.15; }
+.utisak--istaknut .utisak__poruka { font-size: 17px; line-height: 1.7; }
+
+.utisak__navodnik { width: 28px; height: 22px; fill: var(--zlato-svetlo); }
+
+.utisak__izdvojeno {
+  font-family: var(--font-naslov);
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--zlato);
+}
+
+.utisak__poruka { font-size: 15px; line-height: 1.6; color: var(--tekst); }
+
+.utisak__potpis {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sporedno);
+}
+
+/* Tablet: istaknuta preko cele širine, ostale dve po dve */
+@media (max-width: 1000px) {
+  .utisci__kolone { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .utisak--istaknut { grid-row: auto; grid-column: 1 / -1; }
+}
+
+/* Telefon: horizontalna traka sa karticama */
+@media (max-width: 760px) {
+  .utisci__zaglavlje { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 24px; }
+  .utisci__zaglavlje > div { flex: none; }
+  .utisci__uvod { font-size: 14px; }
+  .utisci__savet { display: inline; }
+
+  .utisci__traka {
+    padding-inline: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter);
+    scrollbar-width: none;
+  }
+  .utisci__traka::-webkit-scrollbar { display: none; }
+
+  .utisci__kolone {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: max-content;
+    padding: 0 var(--gutter) 8px;
+  }
+
+  .utisak,
+  .utisak--istaknut {
+    width: 300px;
+    gap: 14px;
+    padding: 24px;
+    scroll-snap-align: start;
+  }
+  .utisak__izdvojeno,
+  .utisak--istaknut .utisak__izdvojeno { font-size: 21px; }
+  .utisak__poruka,
+  .utisak--istaknut .utisak__poruka { font-size: 14px; line-height: 1.6; }
+  .utisak--istaknut .utisak__navodnik { width: 28px; height: 22px; margin-top: 0; }
+}

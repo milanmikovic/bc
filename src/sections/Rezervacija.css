@@ -1,0 +1,39 @@
+.rezervacija { padding-block: var(--sekcija); }
+
+.rezervacija__zaglavlje { max-width: 640px; margin: 0 auto 48px; text-align: center; }
+.rezervacija .rezervacija__nadnaslov { margin-bottom: 12px; }
+.rezervacija__uvod { margin-top: 16px; color: var(--tekst); }
+
+.rezervacija__kartice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.rezervacija__kartica {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 36px;
+  border-radius: var(--r-kartica);
+  background: var(--bela);
+}
+.rezervacija__kartica h3 { font-size: 28px; }
+
+.rezervacija__telefon { margin-bottom: 18px; color: var(--sporedno); font-variant-numeric: tabular-nums; }
+
+.rezervacija__ostalo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+
+.rezervacija__ostale { margin-top: 40px; text-align: center; color: var(--sporedno); }
+.rezervacija__ostale a { font-weight: 600; text-underline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .rezervacija__zaglavlje { margin-bottom: 28px; text-align: left; }
+  .rezervacija__kartice { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .rezervacija__kartica { padding: 24px; }
+  .rezervacija__kartica h3 { font-size: 24px; }
+  .rezervacija__telefon { margin-bottom: 14px; }
+  .rezervacija__ostale { margin-top: 28px; text-align: left; }
+}

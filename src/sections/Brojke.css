@@ -1,0 +1,28 @@
+.brojke { border-block: 1px solid var(--linija); }
+
+.brojke__lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-block: 36px;
+  list-style: none;
+}
+
+.brojke__stavka { display: flex; flex-direction: column; gap: 6px; }
+
+.brojke__broj {
+  font-family: var(--font-naslov);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--tamna);
+}
+
+.brojke__tekst { font-size: 15px; line-height: 1.35; color: var(--sporedno); }
+
+@media (max-width: 760px) {
+  .brojke__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; padding-block: 28px; }
+  .brojke__broj { font-size: 36px; }
+  .brojke__tekst { font-size: 14px; }
+}

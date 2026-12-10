@@ -1,0 +1,199 @@
+/* Zajednički izgled stranica paketa (bazni kurs, majstorstvo) */
+
+/* Putanja: Početna / Edukacije / ... */
+.putanja { padding-top: 28px; font-size: 14px; color: var(--sporedno); }
+.putanja ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+.putanja li + li::before { content: '/'; margin-right: 6px; color: var(--linija); }
+.putanja a { color: var(--sporedno); text-decoration: none; }
+.putanja a:hover { color: var(--zlato); text-decoration: underline; text-underline-offset: 3px; }
+.putanja [aria-current] { color: var(--tamna); }
+
+/* Vrh stranice */
+.paket-hero__red {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 64px;
+  padding-block: 40px 72px;
+}
+.paket-hero__tekst { flex: 1 1 520px; min-width: 0; }
+.paket-hero .paket-hero__nadnaslov { margin-bottom: 16px; }
+
+.paket-hero__naslov {
+  margin-bottom: 22px;
+  font-size: clamp(38px, 4.4vw, 58px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.paket-hero__naslov em { color: var(--zlato); }
+
+.paket-hero__opis { max-width: 520px; margin-bottom: 32px; font-size: 19px; color: var(--tekst); }
+
+.paket-cena { margin-bottom: 28px; }
+.paket-cena__iznos {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-naslov);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--tamna);
+}
+.paket-cena__stara { font-family: var(--font-tekst); font-size: 18px; font-weight: 400; color: var(--precrtano); }
+.paket-cena__napomena { margin-top: 8px; font-size: 14px; color: var(--sporedno); }
+
+.paket-hero__dugmad { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.paket-hero__garancija { display: flex; gap: 10px; max-width: 480px; margin-top: 22px; font-size: 15px; line-height: 1.5; color: var(--tekst); }
+.paket-hero__garancija svg { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--zlato); }
+
+.paket-hero__medij { flex: 1 1 380px; min-width: 0; max-width: 500px; }
+.paket-hero__medij picture { display: block; }
+.paket-hero__slika {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-slika);
+  background: var(--slika);
+}
+
+.paket-cinjenice {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-block: 32px;
+  border-top: 1px solid var(--linija);
+  list-style: none;
+}
+.paket-cinjenice li { display: flex; flex-direction: column; gap: 4px; }
+.paket-cinjenice__vrednost { font-family: var(--font-naslov); font-size: 26px; font-weight: 600; line-height: 1.2; color: var(--tamna); }
+.paket-cinjenice__opis { font-size: 15px; line-height: 1.35; color: var(--sporedno); }
+
+/* Program */
+.paket-program { padding-block: var(--sekcija); background: var(--bela); }
+.paket-program__red { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 72px; align-items: start; }
+.paket-program__uvod { position: sticky; top: 32px; }
+.paket-program__uvod .nadnaslov { margin-bottom: 12px; }
+.paket-program__uvod h2 { margin-bottom: 20px; }
+.paket-program__uvod p:last-child { max-width: 380px; color: var(--tekst); }
+
+.paket-program__lista { list-style: none; border-top: 1px solid var(--linija); }
+.paket-program__lista li { display: flex; gap: 28px; padding-block: 26px; border-bottom: 1px solid var(--linija); }
+.paket-program__broj {
+  flex: none;
+  width: 36px;
+  padding-top: 3px;
+  font-family: var(--font-naslov);
+  font-size: 18px;
+  color: var(--zlato);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.paket-program__lista h3 { margin-bottom: 6px; font-size: 22px; font-weight: 500; }
+.paket-program__lista p { color: var(--tekst); }
+
+/* Šta dobijaš */
+.paket-ukljuceno { padding-block: var(--sekcija); }
+.paket-ukljuceno .paket-ukljuceno__nadnaslov { margin-bottom: 12px; }
+.paket-ukljuceno__red { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; align-items: stretch; }
+
+.paket-ukljuceno__lista { display: flex; flex-direction: column; gap: 32px; padding: 40px 36px; border-radius: var(--r-kartica); background: var(--bela); list-style: none; }
+.paket-ukljuceno__lista li { display: flex; gap: 16px; }
+.paket-ukljuceno__lista svg { flex: none; margin-top: 4px; color: var(--zlato); }
+.paket-ukljuceno__lista h3 { margin-bottom: 4px; font-size: 22px; font-weight: 500; }
+.paket-ukljuceno__lista p { color: var(--tekst); }
+
+.paket-bonusi {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 36px;
+  border-radius: var(--r-kartica);
+  background: var(--tamna);
+  color: var(--krem);
+}
+.paket-bonusi .paket-bonusi__nadnaslov { margin-bottom: 10px; color: var(--zlato-svetlo); }
+.paket-bonusi h3 { margin-bottom: 24px; font-size: 28px; font-weight: 500; color: var(--krem); }
+.paket-bonusi ul { display: flex; flex-direction: column; gap: 14px; list-style: none; }
+.paket-bonusi li { display: flex; gap: 12px; }
+.paket-bonusi svg { flex: none; margin-top: 2px; color: var(--zlato-svetlo); }
+
+@media (max-width: 1000px) {
+  .paket-program__red { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .paket-program__uvod { position: static; }
+  .paket-ukljuceno__red { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .putanja { padding-top: 20px; font-size: 13px; }
+  .paket-hero__red { gap: 36px; padding-block: 24px 48px; }
+  .paket-hero__tekst, .paket-hero__medij { flex-basis: 100%; }
+  .paket-hero__medij { max-width: none; }
+  .paket-hero__naslov { margin-bottom: 16px; }
+  .paket-hero__opis { margin-bottom: 24px; font-size: 17px; }
+  .paket-cena { margin-bottom: 24px; }
+  .paket-cena__iznos { font-size: 42px; gap: 12px; }
+  .paket-hero__dugmad { flex-direction: column; gap: 10px; }
+  .paket-hero__dugmad .dugme { width: 100%; }
+
+  .paket-cinjenice { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; padding-block: 28px; }
+  .paket-cinjenice__vrednost { font-size: 22px; }
+  .paket-cinjenice__opis { font-size: 14px; }
+
+  .paket-program__lista li { gap: 16px; padding-block: 20px; }
+  .paket-program__broj { width: 28px; font-size: 16px; }
+  .paket-program__lista h3 { font-size: 19px; }
+
+  .paket-ukljuceno__red { margin-top: 28px; gap: 14px; }
+  .paket-ukljuceno__lista, .paket-bonusi { padding: 28px 24px; }
+  .paket-ukljuceno__lista { gap: 24px; }
+  .paket-ukljuceno__lista h3 { font-size: 20px; }
+  .paket-bonusi h3 { font-size: 24px; margin-bottom: 18px; }
+}
+
+/* Sadržaj paketa sa vrednošću svake stavke (Majstorstvo) */
+.paket-sadrzaj__tekst { flex: 1; min-width: 0; }
+.paket-sadrzaj__vrsta {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sporedno);
+}
+.paket-program__lista .paket-sadrzaj__vrsta { color: var(--sporedno); }
+.paket-sadrzaj__link { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
+
+.paket-program__lista .paket-sadrzaj__vrednost {
+  flex: none;
+  padding-top: 20px;
+  font-family: var(--font-naslov);
+  font-size: 20px;
+  color: var(--tamna);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.paket-sadrzaj__ukupno { margin: 0; padding-top: 8px; }
+.paket-sadrzaj__ukupno > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 0 16px 64px;
+}
+.paket-sadrzaj__ukupno dt { color: var(--sporedno); }
+.paket-sadrzaj__ukupno dd { margin: 0; font-family: var(--font-naslov); font-size: 20px; color: var(--precrtano); font-variant-numeric: lining-nums; }
+.paket-sadrzaj__ukupno .paket-sadrzaj__cena { border-top: 1px solid var(--tamna); }
+.paket-sadrzaj__cena dt { font-weight: 600; color: var(--tamna); }
+.paket-sadrzaj__cena dd { font-size: 36px; font-weight: 600; color: var(--tamna); }
+
+@media (max-width: 760px) {
+  .paket-program__lista .paket-sadrzaj__vrednost { padding-top: 18px; font-size: 17px; }
+  .paket-sadrzaj__ukupno > div { padding-left: 44px; }
+  .paket-sadrzaj__cena dd { font-size: 30px; }
+}
